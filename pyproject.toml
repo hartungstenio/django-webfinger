@@ -164,3 +164,18 @@ extend-select = ["DJ"]
 
 [tool.ruff.lint.flake8-tidy-imports]
 ban-relative-imports = "parents"
+
+[tool.hatch.envs.hatch-check-code]
+dependencies = ["ruff"]
+
+[tool.hatch.envs.hatch-check-fmt]
+dependencies = ["ruff"]
+
+[tool.hatch.envs.hatch-check-types]
+dependencies = ["mypy", "pyrefly"]
+
+[tool.hatch.envs.hatch-check-types.scripts]
+check = [
+  "pyrefly check{env:HATCH_CHECK_TYPES_ARGS:} {args}",
+  "mypy {args}",
+]
